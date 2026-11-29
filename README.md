@@ -1,5 +1,7 @@
 # Nihongo — objectif Japon (janvier 2027)
 
+> **Projet personnel.** L'application fonctionne entièrement dans le navigateur : pas de serveur, pas de compte, la progression reste en local (localStorage).
+
 App d'apprentissage du japonais taillée pour un objectif précis : **lire les menus** et **tenir une
 conversation de voyage** au Japon en janvier 2027. Point de départ supposé : hiragana et katakana déjà lus,
 zéro kanji, zéro grammaire.
