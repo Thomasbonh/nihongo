@@ -1,0 +1,167 @@
+import type { KanjiEntry } from './n5-kanji'
+
+/**
+ * Kanji hors programme N5, mais fréquents dans le vocabulaire de voyage —
+ * et surtout sur les menus, où le N5 est presque muet (丼, 焼, 揚, 汁, 味噌…).
+ *
+ * Rôle : permettre de gloser un mot plutôt que d'afficher « hors programme ».
+ * Ils ne font pas partie du parcours N5 et n'entrent pas en révision comme cartes ;
+ * ils servent d'appareil de lecture.
+ */
+export interface ExtraGroup {
+  id: string
+  title: string
+  chars: KanjiEntry[]
+}
+
+export const EXTRA_KANJI: ExtraGroup[] = [
+  {
+    id: 'x-cuisson',
+    title: 'Modes de cuisson et de préparation',
+    chars: [
+      { char: '焼', meaning: 'griller, poêler', on: ['ショウ'], kun: ['や'], examples: [{ jp: '焼き鳥', kana: 'やきとり', fr: 'brochettes de poulet' }, { jp: '塩焼き', kana: 'しおやき', fr: 'grillé au sel' }], note: 'Le kanji le plus fréquent des menus japonais.' },
+      { char: '揚', meaning: 'frire', on: ['ヨウ'], kun: ['あ'], examples: [{ jp: '唐揚げ', kana: 'からあげ', fr: 'poulet frit' }, { jp: '串揚げ', kana: 'くしあげ', fr: 'brochettes panées' }] },
+      { char: '煮', meaning: 'mijoter', on: ['シャ'], kun: ['に'], examples: [{ jp: '煮物', kana: 'にもの', fr: 'plat mijoté' }] },
+      { char: '蒸', meaning: 'cuire à la vapeur', on: ['ジョウ'], kun: ['む'], examples: [{ jp: '茶碗蒸し', kana: 'ちゃわんむし', fr: 'flan salé aux œufs' }] },
+      { char: '炒', meaning: 'sauter à la poêle', on: [], kun: ['いた'], examples: [{ jp: '野菜炒め', kana: 'やさいいため', fr: 'légumes sautés' }] },
+      { char: '冷', meaning: 'froid, refroidir', on: ['レイ'], kun: ['ひ', 'つめ'], examples: [{ jp: '冷たい', kana: 'つめたい', fr: 'froid' }, { jp: '冷酒', kana: 'れいしゅ', fr: 'saké frais' }] },
+      { char: '熱', meaning: 'chaud, fièvre', on: ['ネツ'], kun: ['あつ'], examples: [{ jp: '熱い', kana: 'あつい', fr: 'chaud (objet)' }, { jp: '熱燗', kana: 'あつかん', fr: 'saké chaud' }] },
+      { char: '温', meaning: 'tiède, réchauffer', on: ['オン'], kun: ['あたた'], examples: [{ jp: '温泉', kana: 'おんせん', fr: 'source chaude' }, { jp: '温めますか', kana: 'あたためますか', fr: 'je réchauffe ?' }] },
+      { char: '辛', meaning: 'piquant', on: ['シン'], kun: ['から'], examples: [{ jp: '辛い', kana: 'からい', fr: 'épicé' }, { jp: '激辛', kana: 'げきから', fr: 'très piquant' }] },
+      { char: '串', meaning: 'brochette', on: [], kun: ['くし'], examples: [{ jp: '串揚げ', kana: 'くしあげ', fr: 'brochettes frites' }] },
+      { char: '漬', meaning: 'mariner', on: [], kun: ['つ'], examples: [{ jp: '漬物', kana: 'つけもの', fr: 'légumes marinés' }] },
+      { char: '盛', meaning: 'portion, servir', on: ['セイ'], kun: ['も'], examples: [{ jp: '大盛り', kana: 'おおもり', fr: 'grande portion' }, { jp: '盛り合わせ', kana: 'もりあわせ', fr: 'assortiment' }] },
+    ],
+  },
+  {
+    id: 'x-ingredients',
+    title: 'Ingrédients',
+    chars: [
+      { char: '肉', meaning: 'viande', on: ['ニク'], kun: [], examples: [{ jp: '焼肉', kana: 'やきにく', fr: 'viande grillée' }] },
+      { char: '豚', meaning: 'porc', on: ['トン'], kun: ['ぶた'], examples: [{ jp: '豚カツ', kana: 'とんカツ', fr: 'porc pané' }, { jp: '豚骨', kana: 'とんこつ', fr: 'bouillon d\'os de porc' }] },
+      { char: '牛', meaning: 'bœuf, vache', on: ['ギュウ'], kun: ['うし'], examples: [{ jp: '牛丼', kana: 'ぎゅうどん', fr: 'bol de riz au bœuf' }, { jp: '和牛', kana: 'わぎゅう', fr: 'bœuf japonais' }] },
+      { char: '鶏', meaning: 'poulet', on: ['ケイ'], kun: ['とり'], examples: [{ jp: '鶏肉', kana: 'とりにく', fr: 'poulet' }] },
+      { char: '卵', meaning: 'œuf', on: ['ラン'], kun: ['たまご'], examples: [{ jp: '生卵', kana: 'なまたまご', fr: 'œuf cru' }] },
+      { char: '玉', meaning: 'boule, œuf (sur menu)', on: ['ギョク'], kun: ['たま'], examples: [{ jp: '玉子焼き', kana: 'たまごやき', fr: 'omelette roulée' }, { jp: '替え玉', kana: 'かえだま', fr: 'portion de nouilles en rab' }] },
+      { char: '豆', meaning: 'haricot, soja', on: ['トウ'], kun: ['まめ'], examples: [{ jp: '豆腐', kana: 'とうふ', fr: 'tofu' }, { jp: '枝豆', kana: 'えだまめ', fr: 'fèves de soja' }] },
+      { char: '腐', meaning: 'fermenter, pourrir', on: ['フ'], kun: [], examples: [{ jp: '豆腐', kana: 'とうふ', fr: 'tofu' }], note: 'Littéralement « soja fermenté » — ne te laisse pas décourager par le sens du caractère.' },
+      { char: '野', meaning: 'champ, sauvage', on: ['ヤ'], kun: ['の'], examples: [{ jp: '野菜', kana: 'やさい', fr: 'légumes' }] },
+      { char: '菜', meaning: 'légume', on: ['サイ'], kun: ['な'], examples: [{ jp: '野菜', kana: 'やさい', fr: 'légumes' }, { jp: '白菜', kana: 'はくさい', fr: 'chou chinois' }] },
+      { char: '海', meaning: 'mer', on: ['カイ'], kun: ['うみ'], examples: [{ jp: '海鮮', kana: 'かいせん', fr: 'fruits de mer' }, { jp: '海老', kana: 'えび', fr: 'crevette' }] },
+      { char: '鮮', meaning: 'frais', on: ['セン'], kun: [], examples: [{ jp: '海鮮丼', kana: 'かいせんどん', fr: 'bol de fruits de mer' }] },
+      { char: '鮭', meaning: 'saumon', on: [], kun: ['さけ'], examples: [{ jp: '鮭', kana: 'さけ', fr: 'saumon' }] },
+      { char: '鯖', meaning: 'maquereau', on: [], kun: ['さば'], examples: [{ jp: '鯖の塩焼き', kana: 'さばのしおやき', fr: 'maquereau grillé au sel' }] },
+      { char: '刺', meaning: 'piquer, trancher', on: ['シ'], kun: ['さ'], examples: [{ jp: '刺身', kana: 'さしみ', fr: 'poisson cru en tranches' }] },
+      { char: '身', meaning: 'corps, chair', on: ['シン'], kun: ['み'], examples: [{ jp: '刺身', kana: 'さしみ', fr: 'sashimi' }, { jp: '出身', kana: 'しゅっしん', fr: 'origine' }] },
+      { char: '寿', meaning: 'longévité', on: ['ジュ'], kun: [], examples: [{ jp: '寿司', kana: 'すし', fr: 'sushi' }] },
+      { char: '司', meaning: 'administrer', on: ['シ'], kun: [], examples: [{ jp: '寿司', kana: 'すし', fr: 'sushi' }], note: '寿司 est une graphie choisie pour son sens porte-bonheur, sans lien avec la prononciation.' },
+      { char: '麺', meaning: 'nouilles', on: ['メン'], kun: [], examples: [{ jp: 'チャーシュー麺', kana: 'チャーシューめん', fr: 'ramen au porc braisé' }] },
+      { char: '麦', meaning: 'blé, orge', on: ['バク'], kun: ['むぎ'], examples: [{ jp: '蕎麦', kana: 'そば', fr: 'nouilles de sarrasin' }, { jp: '麦茶', kana: 'むぎちゃ', fr: 'thé d\'orge' }] },
+      { char: '飯', meaning: 'riz cuit, repas', on: ['ハン'], kun: ['めし'], examples: [{ jp: 'ご飯', kana: 'ごはん', fr: 'riz, repas' }] },
+      { char: '茶', meaning: 'thé', on: ['チャ', 'サ'], kun: [], examples: [{ jp: 'お茶', kana: 'おちゃ', fr: 'thé' }, { jp: '喫茶店', kana: 'きっさてん', fr: 'café' }] },
+      { char: '酒', meaning: 'alcool', on: ['シュ'], kun: ['さけ'], examples: [{ jp: '日本酒', kana: 'にほんしゅ', fr: 'saké' }, { jp: 'お酒', kana: 'おさけ', fr: 'alcool' }] },
+      { char: '塩', meaning: 'sel', on: ['エン'], kun: ['しお'], examples: [{ jp: '塩ラーメン', kana: 'しおラーメン', fr: 'ramen au sel' }] },
+      { char: '味', meaning: 'goût, saveur', on: ['ミ'], kun: ['あじ'], examples: [{ jp: '味噌', kana: 'みそ', fr: 'miso' }, { jp: '味玉', kana: 'あじたま', fr: 'œuf mariné' }] },
+      { char: '噌', meaning: '(dans miso)', on: ['ソ'], kun: [], examples: [{ jp: '味噌汁', kana: 'みそしる', fr: 'soupe miso' }], note: 'Ne sert quasiment qu\'à écrire 味噌.' },
+      { char: '醤', meaning: 'sauce fermentée', on: ['ショウ'], kun: [], examples: [{ jp: '醤油', kana: 'しょうゆ', fr: 'sauce soja' }] },
+      { char: '油', meaning: 'huile', on: ['ユ'], kun: ['あぶら'], examples: [{ jp: '醤油', kana: 'しょうゆ', fr: 'sauce soja' }] },
+      { char: '骨', meaning: 'os', on: ['コツ'], kun: ['ほね'], examples: [{ jp: '豚骨', kana: 'とんこつ', fr: 'bouillon d\'os de porc' }] },
+      { char: '唐', meaning: 'Chine ancienne', on: ['トウ'], kun: [], examples: [{ jp: '唐揚げ', kana: 'からあげ', fr: 'poulet frit' }] },
+      { char: '汁', meaning: 'soupe, jus', on: ['ジュウ'], kun: ['しる'], examples: [{ jp: '味噌汁', kana: 'みそしる', fr: 'soupe miso' }, { jp: '豚汁', kana: 'とんじる', fr: 'soupe au porc' }] },
+    ],
+  },
+  {
+    id: 'x-plats',
+    title: 'Formes de plats et cartes',
+    chars: [
+      { char: '丼', meaning: 'grand bol de riz garni', on: [], kun: ['どん', 'どんぶり'], examples: [{ jp: '牛丼', kana: 'ぎゅうどん', fr: 'riz au bœuf' }, { jp: '天丼', kana: 'てんどん', fr: 'riz aux tempura' }], note: 'Kanji sentinelle : en fin de nom, le plat est servi sur du riz.' },
+      { char: '定', meaning: 'fixé, déterminé', on: ['テイ'], kun: [], examples: [{ jp: '定食', kana: 'ていしょく', fr: 'menu complet' }, { jp: '定休日', kana: 'ていきゅうび', fr: 'jour de fermeture' }] },
+      { char: '物', meaning: 'chose, objet', on: ['ブツ'], kun: ['もの'], examples: [{ jp: '飲み物', kana: 'のみもの', fr: 'boisson' }, { jp: '名物', kana: 'めいぶつ', fr: 'spécialité locale' }] },
+      { char: '品', meaning: 'article, plat', on: ['ヒン'], kun: [], examples: [{ jp: '一品料理', kana: 'いっぴんりょうり', fr: 'petits plats' }, { jp: '単品', kana: 'たんぴん', fr: 'à la carte' }] },
+      { char: '重', meaning: 'lourd, boîte laquée', on: ['ジュウ'], kun: ['おも'], examples: [{ jp: 'うな重', kana: 'うなじゅう', fr: 'anguille sur riz en boîte' }] },
+      { char: '和', meaning: 'japonais, harmonie', on: ['ワ'], kun: [], examples: [{ jp: '和食', kana: 'わしょく', fr: 'cuisine japonaise' }, { jp: '和室', kana: 'わしつ', fr: 'chambre à tatami' }], note: 'Préfixe « à la japonaise », par opposition à 洋 (occidental).' },
+      { char: '屋', meaning: 'boutique, échoppe', on: [], kun: ['や'], examples: [{ jp: 'ラーメン屋', kana: 'ラーメンや', fr: 'échoppe de ramen' }, { jp: '居酒屋', kana: 'いざかや', fr: 'izakaya' }] },
+      { char: '季', meaning: 'saison', on: ['キ'], kun: [], examples: [{ jp: '季節限定', kana: 'きせつげんてい', fr: 'édition de saison' }] },
+      { char: '限', meaning: 'limite', on: ['ゲン'], kun: ['かぎ'], examples: [{ jp: '限定', kana: 'げんてい', fr: 'en quantité limitée' }] },
+      { char: '当', meaning: 'ce, présent', on: ['トウ'], kun: ['あ'], examples: [{ jp: '本当', kana: 'ほんとう', fr: 'vrai' }, { jp: '弁当', kana: 'べんとう', fr: 'panier-repas' }] },
+      { char: '朝', meaning: 'matin', on: ['チョウ'], kun: ['あさ'], examples: [{ jp: '朝食', kana: 'ちょうしょく', fr: 'petit-déjeuner' }] },
+      { char: '昼', meaning: 'midi', on: ['チュウ'], kun: ['ひる'], examples: [{ jp: '昼食', kana: 'ちゅうしょく', fr: 'déjeuner' }] },
+    ],
+  },
+  {
+    id: 'x-service',
+    title: 'Service, argent, commerce',
+    chars: [
+      { char: '席', meaning: 'place, siège', on: ['セキ'], kun: [], examples: [{ jp: '満席', kana: 'まんせき', fr: 'complet' }, { jp: '指定席', kana: 'していせき', fr: 'place réservée' }] },
+      { char: '満', meaning: 'plein', on: ['マン'], kun: [], examples: [{ jp: '満員', kana: 'まんいん', fr: 'bondé' }, { jp: '満室', kana: 'まんしつ', fr: 'complet (hôtel)' }] },
+      { char: '券', meaning: 'ticket, bon', on: ['ケン'], kun: [], examples: [{ jp: '食券', kana: 'しょっけん', fr: 'ticket-repas' }, { jp: '乗車券', kana: 'じょうしゃけん', fr: 'titre de transport' }] },
+      { char: '放', meaning: 'lâcher, libérer', on: ['ホウ'], kun: ['はな'], examples: [{ jp: '食べ放題', kana: 'たべほうだい', fr: 'à volonté' }] },
+      { char: '題', meaning: 'sujet, thème', on: ['ダイ'], kun: [], examples: [{ jp: '飲み放題', kana: 'のみほうだい', fr: 'boissons à volonté' }] },
+      { char: '税', meaning: 'taxe', on: ['ゼイ'], kun: [], examples: [{ jp: '税込', kana: 'ぜいこみ', fr: 'taxes incluses' }, { jp: '免税', kana: 'めんぜい', fr: 'détaxe' }] },
+      { char: '込', meaning: 'inclus, entrer', on: [], kun: ['こ'], examples: [{ jp: '税込', kana: 'ぜいこみ', fr: 'TVA incluse' }, { jp: '朝食込み', kana: 'ちょうしょくこみ', fr: 'petit-déjeuner inclus' }] },
+      { char: '抜', meaning: 'retirer, extraire', on: ['バツ'], kun: ['ぬ'], examples: [{ jp: 'ねぎ抜き', kana: 'ねぎぬき', fr: 'sans ciboule' }, { jp: 'サビ抜き', kana: 'サビぬき', fr: 'sans wasabi' }] },
+      { char: '願', meaning: 'souhaiter, prier', on: ['ガン'], kun: ['ねが'], examples: [{ jp: 'お願いします', kana: 'おねがいします', fr: 's\'il vous plaît' }], note: 'Le kanji derrière la formule la plus utile du japonais.' },
+      { char: '内', meaning: 'intérieur', on: ['ナイ'], kun: ['うち'], examples: [{ jp: '店内で', kana: 'てんないで', fr: 'sur place' }, { jp: '案内所', kana: 'あんないじょ', fr: 'point d\'information' }] },
+      { char: '個', meaning: 'compteur d\'objets', on: ['コ'], kun: [], examples: [{ jp: '六個', kana: 'ろっこ', fr: 'six (objets)' }] },
+      { char: '杯', meaning: 'compteur de verres', on: ['ハイ'], kun: [], examples: [{ jp: '二杯', kana: 'にはい', fr: 'deux verres' }] },
+      { char: '番', meaning: 'numéro, tour', on: ['バン'], kun: [], examples: [{ jp: '何番線', kana: 'なんばんせん', fr: 'quelle voie' }, { jp: '一番', kana: 'いちばん', fr: 'le plus, numéro un' }] },
+      { char: '禁', meaning: 'interdit', on: ['キン'], kun: [], examples: [{ jp: '禁煙', kana: 'きんえん', fr: 'non-fumeur' }, { jp: '撮影禁止', kana: 'さつえいきんし', fr: 'photos interdites' }] },
+      { char: '煙', meaning: 'fumée', on: ['エン'], kun: ['けむり'], examples: [{ jp: '禁煙席', kana: 'きんえんせき', fr: 'place non-fumeur' }] },
+      { char: '待', meaning: 'attendre', on: ['タイ'], kun: ['ま'], examples: [{ jp: '少々お待ちください', kana: 'しょうしょうおまちください', fr: 'un instant, svp' }] },
+      { char: '持', meaning: 'tenir, porter', on: ['ジ'], kun: ['も'], examples: [{ jp: '持ち帰り', kana: 'もちかえり', fr: 'à emporter' }] },
+      { char: '帰', meaning: 'rentrer', on: ['キ'], kun: ['かえ'], examples: [{ jp: '持ち帰り', kana: 'もちかえり', fr: 'à emporter' }] },
+      { char: '無', meaning: 'sans, néant', on: ['ム'], kun: ['な'], examples: [{ jp: '無料', kana: 'むりょう', fr: 'gratuit' }] },
+      { char: '写', meaning: 'copier, photographier', on: ['シャ'], kun: ['うつ'], examples: [{ jp: '写真', kana: 'しゃしん', fr: 'photo' }] },
+      { char: '真', meaning: 'vrai, réel', on: ['シン'], kun: ['ま'], examples: [{ jp: '写真', kana: 'しゃしん', fr: 'photo' }, { jp: '真っ直ぐ', kana: 'まっすぐ', fr: 'tout droit' }] },
+      { char: '好', meaning: 'aimer, favorable', on: ['コウ'], kun: ['す'], examples: [{ jp: '好きです', kana: 'すきです', fr: 'j\'aime' }, { jp: 'お好み焼き', kana: 'おこのみやき', fr: 'galette garnie au choix' }] },
+      { char: '英', meaning: 'Angleterre, brillant', on: ['エイ'], kun: [], examples: [{ jp: '英語', kana: 'えいご', fr: 'anglais' }] },
+      { char: '元', meaning: 'origine, base', on: ['ゲン'], kun: ['もと'], examples: [{ jp: '元気', kana: 'げんき', fr: 'en forme' }] },
+      { char: '緒', meaning: 'lien, ensemble', on: ['ショ'], kun: [], examples: [{ jp: '一緒に', kana: 'いっしょに', fr: 'ensemble' }] },
+    ],
+  },
+  {
+    id: 'x-transport',
+    title: 'Transports, lieux, orientation',
+    chars: [
+      { char: '急', meaning: 'urgent, rapide', on: ['キュウ'], kun: ['いそ'], examples: [{ jp: '急行', kana: 'きゅうこう', fr: 'express' }, { jp: '特急', kana: 'とっきゅう', fr: 'express spécial' }] },
+      { char: '特', meaning: 'spécial', on: ['トク'], kun: [], examples: [{ jp: '特急', kana: 'とっきゅう', fr: 'express spécial' }, { jp: '特盛', kana: 'とくもり', fr: 'portion XXL' }] },
+      { char: '乗', meaning: 'monter (véhicule)', on: ['ジョウ'], kun: ['の'], examples: [{ jp: '乗り換え', kana: 'のりかえ', fr: 'correspondance' }] },
+      { char: '階', meaning: 'étage', on: ['カイ'], kun: [], examples: [{ jp: '二階', kana: 'にかい', fr: 'deuxième étage' }, { jp: '階段', kana: 'かいだん', fr: 'escalier' }] },
+      { char: '段', meaning: 'marche, degré', on: ['ダン'], kun: [], examples: [{ jp: '階段', kana: 'かいだん', fr: 'escalier' }, { jp: '値段', kana: 'ねだん', fr: 'prix' }] },
+      { char: '地', meaning: 'terre, sol', on: ['チ', 'ジ'], kun: [], examples: [{ jp: '地下', kana: 'ちか', fr: 'sous-sol' }, { jp: '地図', kana: 'ちず', fr: 'carte' }, { jp: '地震', kana: 'じしん', fr: 'séisme' }] },
+      { char: '交', meaning: 'croiser, échanger', on: ['コウ'], kun: [], examples: [{ jp: '交差点', kana: 'こうさてん', fr: 'carrefour' }, { jp: '交番', kana: 'こうばん', fr: 'poste de police' }] },
+      { char: '角', meaning: 'coin, angle', on: ['カク'], kun: ['かど'], examples: [{ jp: '角', kana: 'かど', fr: 'coin de rue' }] },
+      { char: '場', meaning: 'lieu, endroit', on: ['ジョウ'], kun: ['ば'], examples: [{ jp: '場所', kana: 'ばしょ', fr: 'endroit' }, { jp: '市場', kana: 'いちば', fr: 'marché' }] },
+      { char: '室', meaning: 'pièce, salle', on: ['シツ'], kun: [], examples: [{ jp: '和室', kana: 'わしつ', fr: 'chambre à tatami' }, { jp: '空室', kana: 'くうしつ', fr: 'chambre libre' }] },
+      { char: '館', meaning: 'établissement', on: ['カン'], kun: [], examples: [{ jp: '旅館', kana: 'りょかん', fr: 'auberge traditionnelle' }, { jp: '大使館', kana: 'たいしかん', fr: 'ambassade' }] },
+      { char: '旅', meaning: 'voyage', on: ['リョ'], kun: ['たび'], examples: [{ jp: '旅行', kana: 'りょこう', fr: 'voyage' }] },
+      { char: '泉', meaning: 'source', on: ['セン'], kun: ['いずみ'], examples: [{ jp: '温泉', kana: 'おんせん', fr: 'source chaude' }] },
+      { char: '風', meaning: 'vent, style', on: ['フウ'], kun: ['かぜ'], examples: [{ jp: 'お風呂', kana: 'おふろ', fr: 'bain' }, { jp: '風邪', kana: 'かぜ', fr: 'rhume' }], note: '風邪 (rhume) et 風 (vent) se lisent tous deux かぜ — une survivance de l\'idée que le vent rend malade.' },
+      { char: '局', meaning: 'bureau, service', on: ['キョク'], kun: [], examples: [{ jp: '郵便局', kana: 'ゆうびんきょく', fr: 'bureau de poste' }] },
+      { char: '便', meaning: 'commodité, courrier', on: ['ビン', 'ベン'], kun: [], examples: [{ jp: '郵便局', kana: 'ゆうびんきょく', fr: 'poste' }, { jp: '便利', kana: 'べんり', fr: 'pratique' }] },
+      { char: '機', meaning: 'machine', on: ['キ'], kun: [], examples: [{ jp: '券売機', kana: 'けんばいき', fr: 'machine à tickets' }, { jp: '飛行機', kana: 'ひこうき', fr: 'avion' }] },
+      { char: '布', meaning: 'tissu', on: ['フ'], kun: [], examples: [{ jp: '財布', kana: 'さいふ', fr: 'portefeuille' }, { jp: '布団', kana: 'ふとん', fr: 'futon' }] },
+    ],
+  },
+  {
+    id: 'x-sante',
+    title: 'Santé',
+    chars: [
+      { char: '病', meaning: 'maladie', on: ['ビョウ'], kun: [], examples: [{ jp: '病院', kana: 'びょういん', fr: 'hôpital' }, { jp: '病気', kana: 'びょうき', fr: 'maladie' }] },
+      { char: '薬', meaning: 'médicament', on: ['ヤク'], kun: ['くすり'], examples: [{ jp: '薬', kana: 'くすり', fr: 'médicament' }, { jp: '薬局', kana: 'やっきょく', fr: 'pharmacie' }] },
+      { char: '痛', meaning: 'douleur', on: ['ツウ'], kun: ['いた'], examples: [{ jp: '痛いです', kana: 'いたいです', fr: 'ça fait mal' }] },
+      { char: '頭', meaning: 'tête', on: ['トウ'], kun: ['あたま'], examples: [{ jp: '頭が痛い', kana: 'あたまがいたい', fr: 'j\'ai mal à la tête' }] },
+      { char: '腹', meaning: 'ventre', on: ['フク'], kun: ['はら'], examples: [{ jp: 'お腹', kana: 'おなか', fr: 'ventre' }] },
+      { char: '医', meaning: 'médecine', on: ['イ'], kun: [], examples: [{ jp: '医者', kana: 'いしゃ', fr: 'médecin' }] },
+      { char: '院', meaning: 'institution', on: ['イン'], kun: [], examples: [{ jp: '病院', kana: 'びょういん', fr: 'hôpital' }] },
+      { char: '危', meaning: 'danger', on: ['キ'], kun: ['あぶ'], examples: [{ jp: '危ない', kana: 'あぶない', fr: 'dangereux, attention !' }] },
+      { char: '助', meaning: 'aider, secourir', on: ['ジョ'], kun: ['たす'], examples: [{ jp: '助けて', kana: 'たすけて', fr: 'au secours' }, { jp: '助かりました', kana: 'たすかりました', fr: 'vous m\'avez sauvé' }] },
+      { char: '忘', meaning: 'oublier', on: ['ボウ'], kun: ['わす'], examples: [{ jp: '忘れ物', kana: 'わすれもの', fr: 'objet oublié' }] },
+      { char: '財', meaning: 'richesse', on: ['ザイ'], kun: [], examples: [{ jp: '財布', kana: 'さいふ', fr: 'portefeuille' }] },
+      { char: '警', meaning: 'avertir, police', on: ['ケイ'], kun: [], examples: [{ jp: '警察', kana: 'けいさつ', fr: 'police' }] },
+      { char: '察', meaning: 'observer', on: ['サツ'], kun: [], examples: [{ jp: '警察', kana: 'けいさつ', fr: 'police' }] },
+    ],
+  },
+]
+
+export const EXTRA_KANJI_COUNT = EXTRA_KANJI.reduce((n, g) => n + g.chars.length, 0)
