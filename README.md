@@ -2,6 +2,14 @@
 
 > **Projet personnel.** L'application fonctionne entièrement dans le navigateur : pas de serveur, pas de compte, la progression reste en local (localStorage).
 
+![Nihongo : l'écran du jour, avec les paquets de révision](docs/screenshot.png)
+
+**Démo** : https://nihongo-nu-ten.vercel.app · **Stack** : React 19 · TypeScript · Vite · PWA installable et hors ligne.
+
+- **Répétition espacée** maison (ordonnanceur testé), paquets Voyage, Kanji N5 et Écoute.
+- Furigana générés automatiquement, synthèse vocale japonaise, dialogues de situation (hôtel, restaurant, gare).
+- Plus de 1 000 cartes de vocabulaire et de menus, grammaire N5 en contexte, contenu vérifié par un script d'audit.
+
 App d'apprentissage du japonais taillée pour un objectif précis : **lire les menus** et **tenir une
 conversation de voyage** au Japon en janvier 2027. Point de départ supposé : hiragana et katakana déjà lus,
 zéro kanji, zéro grammaire.
